@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HD Image Gallery</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+background-color:rgb(255, 252, 231);
+}
+
+header{
+background:#111;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+header input{
+padding:10px;
+width:260px;
+border-radius:5px;
+border:none;
+}
+
+header button{
+padding:10px 15px;
+background:#0082b5;
+border:none;
+border-radius:5px;
+color:white;
+cursor:pointer;
+}
+
+header h1{
+color:#ece296;
+}
+
+.filters button{
+padding:7px 14px;
+margin:5px;
+border:none;
+border-radius:20px;
+background:#444;
+color:white;
+cursor:pointer;
+transition:0.15s;
+}
+
+.filters button:hover{
+background:#00adb5;
+}
+
+.gallery{
+padding:20px;
+}
+
+h2{
+margin:25px 0 10px;
+color:#333;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:15px;
+}
+
+.image-box{
+position:relative;
+border-radius:10px;
+overflow:hidden;
+}
+
+.image-box img{
+width:100%;
+height:200px;
+object-fit:cover;
+transition:0.18s ease-out;
+will-change:transform;
+}
+
+.image-box:hover img{
+transform:scale(1.07);
+}
+
+.overlay{
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.6);
+display:flex;
+justify-content:center;
+align-items:center;
+gap:10px;
+opacity:0;
+transition:0.15s ease-out;
+will-change:opacity;
+}
+
+.image-box:hover .overlay{
+opacity:1;
+}
+
+.overlay button,.overlay a{
+padding:8px 12px;
+background:#00adb5;
+color:white;
+border:none;
+border-radius:5px;
+text-decoration:none;
+cursor:pointer;
+}
+
+.modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.85);
+display:flex;
+justify-content:center;
+align-items:center;
+opacity:0;
+pointer-events:none;
+transition:0.15s ease-out;
+z-index:999;
+}
+
+.modal.show{
+opacity:1;
+pointer-events:auto;
+}
+
+.modal img{
+max-width:85%;
+max-height:85%;
+border-radius:10px;
+}
+
+.close{
+position:absolute;
+top:20px;
+right:30px;
+font-size:32px;
+color:white;
+cursor:pointer;
+}
+
+/* Mobile */
+@media(max-width:600px){
+header input{width:90%;margin-bottom:10px;}
+.grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>IMAGE GALLERY <br><u><i>Gallery for HD images</i></u></h1>
+<input type="text" id="searchInput" placeholder="Search nature, city, tech...">
+<button onclick="jumpSearch()">Search</button>
+
+<div class="filters">
+<button onclick="filterImages('all')">All</button>
+<button onclick="filterImages('nature')">Nature</button>
+<button onclick="filterImages('person')">Person</button>
+<button onclick="filterImages('city')">City</button>
+<button onclick="filterImages('tech')">Tech</button>
+<button onclick="filterImages('animal')">Animals</button>
+</div>
+</header>
+
+<main class="gallery">
+
+<h2 id="nature">🌿 Nature</h2>
+<div class="grid">
+<div class="image-box nature"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"><div class="overlay"><button onclick="viewImage(this)">View</button><a href="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" download>Download</a></div></div>
+<div class="image-box nature"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470"><div class="overlay"><button onclick="viewImage(this)">View</button><a href="https://images.unsplash.com/photo-1501785888041-af3ef285b470" download>Download</a></div></div>
+<div class="image-box nature"><img src="https://images.unsplash.com/photo-1500674425229-f692875b0ab7"><div class="overlay"><button onclick="viewImage(this)">View</button><a href="https://images.unsplash.com/photo-1500674425229-f692875b0ab7" download>Download</a></div></div>
+<div class="image-box nature"><img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb"><div class="overlay"><button onclick="viewImage(this)">View</button><a href="https://images.unsplash.com/photo-1506744038136-46273834b3fb" download>Download</a></div></div>
+</div>
+
+<h2 id="person">🧍 Person</h2>
+<div class="grid">
+<div class="image-box person"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d"><div class="overlay"><button onclick="viewImage(this)">View</button><a href="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d" download>Download</a></div></div>
+<div class="image-box person"><img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e"><div class="overlay"><button onclick="viewImage(this)">View</button><a href="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e" download>Download</a></div></div>
+</div>
+
+<h2 id="city">🏙️ City</h2>
+<div class="grid">
+<div class="image-box city"><img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429"><div class="overlay"><button onclick="viewImage(this)">View</button><a href="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429" download>Download</a></div></div>
+<div class="image-box city"><img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d"><div class="overlay"><button onclick="viewImage(this)">View</button><a href="https://images.unsplash.com/photo-1491553895911-0055eca6402d" download>Download</a></div></div>
+</div>
+
+<h2 id="tech">💻 Technology</h2>
+<div class="grid">
+<div class="image-box tech"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475"><div class="overlay"><button onclick="viewImage(this)">View</button><a href="https://images.unsplash.com/photo-1518770660439-4636190af475" download>Download</a></div></div>
+</div>
+
+<h2 id="animal">🐾 Animals</h2>
+<div class="grid">
+<div class="image-box animal"><img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131"><div class="overlay"><button onclick="viewImage(this)">View</button><a href="https://images.unsplash.com/photo-1518791841217-8f162f1e1131" download>Download</a></div></div>
+<div class="image-box animal"><img src="https://images.unsplash.com/photo-1504208434309-cb69f4fe52b0"><div class="overlay"><button onclick="viewImage(this)">View</button><a href="https://images.unsplash.com/photo-1504208434309-cb69f4fe52b0" download>Download</a></div></div>
+</div>
+
+</main>
+
+<div id="imageModal" class="modal">
+<span class="close" onclick="closeModal()">&times;</span>
+<img id="modalImg">
+</div>
+
+<script>
+function filterImages(cat){
+  let imgs=document.querySelectorAll('.image-box');
+  imgs.forEach(img=>{
+    img.style.display=(cat==="all"||img.classList.contains(cat))?"block":"none";
+  });
+}
+
+function jumpSearch(){
+  let val=document.getElementById("searchInput").value.toLowerCase();
+  let sec=document.getElementById(val);
+  if(sec){
+    sec.scrollIntoView({behavior:"smooth"});
+  }else{
+    alert("Section not found");
+  }
+}
+
+function viewImage(btn){
+  let src=btn.parentElement.previousElementSibling.src;
+  let modal=document.getElementById("imageModal");
+  document.getElementById("modalImg").src=src;
+  modal.classList.add("show");
+}
+
+function closeModal(){
+  document.getElementById("imageModal").classList.remove("show");
+}
+</script>
+
+</body>
+</html>
